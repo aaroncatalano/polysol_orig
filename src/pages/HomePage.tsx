@@ -28,6 +28,7 @@ const FALLBACK_VOLUMES = {
   'Bitcoin up on July 1 2025?': 2750000,
   'Bitcoin up on July 3 2025?': 2750000,
   'Bitcoin up on July 12 2025?': 2750000
+  'Bitcoin up on July 22 2025?': 2750000
 };
 
 interface MarketVolume {
@@ -81,6 +82,7 @@ const HomePage = () => {
             'Minnesota Vikings at Chicago Bears',
             'Bitcoin up on June 22 2025?',
             'Bitcoin up on June 23 2025?',
+            'Bitcoin up on July 22 2025?',
             'Bitcoin up on August 1 2025?',
             'Bitcoin up on July 1 2025?',
             'Bitcoin up on July 3 2025?',
@@ -237,6 +239,35 @@ const HomePage = () => {
               <div className="flex items-center justify-between text-sm">
                 <span className="text-blue-500">
                   {formatVolume(marketVolumes['Bitcoin up on July 12 2025?'] || 2750000)}
+                </span>
+                <span className="bg-green-500/10 text-green-500 px-2 py-0.5 rounded-full text-xs">
+                  Active
+                </span>
+              </div>
+            </div>
+          </Link>
+        )}
+
+        {isMarketActive('Bitcoin up on July 22 2025?') && (
+          <Link 
+            to="/crypto/bitcoin-up-july22"
+            className="bg-[#1A1B1E] rounded-lg overflow-hidden hover:bg-[#2C2D31] transition-colors group"
+          >
+            <div className="h-40 overflow-hidden">
+              <img 
+                src="https://images.unsplash.com/photo-1621761191319-c6fb62004040?auto=format&fit=crop&w=600&q=80"
+                alt="Bitcoin Chart"
+                className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform"
+              />
+            </div>
+            <div className="p-4">
+              <div className="flex items-center space-x-2 mb-2">
+                <Bitcoin className="h-4 w-4 text-yellow-500" />
+                <h3 className="text-base font-semibold">Bitcoin Up on July 22</h3>
+              </div>
+              <div className="flex items-center justify-between text-sm">
+                <span className="text-blue-500">
+                  {formatVolume(marketVolumes['Bitcoin up on July 22 2025?'] || 2750000)}
                 </span>
                 <span className="bg-green-500/10 text-green-500 px-2 py-0.5 rounded-full text-xs">
                   Active
