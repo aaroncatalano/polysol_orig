@@ -554,6 +554,7 @@ const CryptoPage = () => {
                         event.id === 'bitcoin-up-august1-2025' ? 'bitcoin-up-august1' :
                        event.id === 'bitcoin-up-july1-2025' ? 'bitcoin-up-july1' : 
                        event.id === 'bitcoin-up-july12-2025' ? 'bitcoin-up-july12' :
+                        event.id === 'bitcoin-up-july22-2025' ? 'bitcoin-up-july22' :
                         event.id === 'bitcoin-up-july12-2025' ? 'bitcoin-up-july12' :
                         'bitcoin-up-down'}`} 
                   className="text-blue-500 text-sm hover:underline"
