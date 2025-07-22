@@ -44,7 +44,6 @@ function App() {
             <Route path="/crypto/bitcoin-prediction" element={<BitcoinPredictionPage />} />
             <Route path="/crypto/bitcoin-up-down" element={<BitcoinUpDownPage />} />
             <Route path="/crypto/bitcoin-price-2025" element={<BitcoinPrice2025Page />} />
-            <Route path="/crypto/bitcoin-up-july12" element={<BitcoinUpJuly12Page />} />
             <Route path="/crypto/bitcoin-up-july24" element={<BitcoinUpJuly24Page />} />
             <Route path="/crypto/bitcoin-up-august1" element={<BitcoinUpAugust1Page />} />
             <Route path="/game/:id" element={<GameEvent />} />
