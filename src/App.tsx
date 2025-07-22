@@ -4,17 +4,12 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import HomePage from './pages/HomePage';
 import TrumpUkraineEvent from './pages/TrumpUkraineEvent';
-import EPLWinnerEvent from './pages/EPLWinnerEvent';
-import NCAATournamentEvent from './pages/NCAATournamentEvent';
-import GameEvent from './pages/GameEvent';
 import LearnPage from './pages/LearnPage';
 import BitcoinPredictionPage from './pages/BitcoinPredictionPage';
 import BitcoinUpDownPage from './pages/BitcoinUpDownPage';
 import BitcoinUpJuly12Page from './pages/BitcoinUpJuly12Page';
 import BitcoinUpJuly22Page from './pages/BitcoinUpJuly22Page';
 import BitcoinUpJuly24Page from './pages/BitcoinUpJuly24Page';
-import ChampionsLeaguePage from './pages/ChampionsLeaguePage';
-import EventResolutionPage from './pages/EventResolutionPage';
 import Portfolio from './components/Portfolio';
 import RavensBillsPage from './pages/RavensBillsPage';
 import VikingsBearsPage from './pages/VikingsBearsPage';
@@ -24,6 +19,10 @@ import CryptoPage from './pages/CryptoPage';
 import SportsPage from './pages/SportsPage';
 import PoliticsPage from './pages/PoliticsPage';
 import NYCMayorPage from './pages/NYCMayorPage';
+import SuperBowl2026Page from './pages/SuperBowl2026Page';
+import BitcoinPrice2025Page from './pages/BitcoinPrice2025Page';
+import BitcoinUpAugust1Page from './pages/BitcoinUpAugust1Page';
+import EaglesVsCowboysPage from './pages/EaglesVsCowboysPage';
 
 function App() {
   return (
