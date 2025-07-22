@@ -13,6 +13,7 @@ import BitcoinUpDownPage from './pages/BitcoinUpDownPage';
 import BitcoinUpJuly12Page from './pages/BitcoinUpJuly12Page';
 import BitcoinUpJuly22Page from './pages/BitcoinUpJuly22Page';
 import SuperBowl2026Page from './pages/SuperBowl2026Page';
+import BitcoinUpJuly24Page from './pages/BitcoinUpJuly24Page';
 import ChampionsLeaguePage from './pages/ChampionsLeaguePage';
 import EventResolutionPage from './pages/EventResolutionPage';
 import Portfolio from './components/Portfolio';
@@ -49,6 +50,7 @@ function App() {
             <Route path="/crypto/bitcoin-up-down" element={<BitcoinUpDownPage />} />
             <Route path="/crypto/bitcoin-up-july12" element={<BitcoinUpJuly12Page />} />
             <Route path="/crypto/bitcoin-up-july22" element={<BitcoinUpJuly22Page />} />
+            <Route path="/crypto/bitcoin-up-july24" element={<BitcoinUpJuly24Page />} />
             <Route path="/game/:id" element={<GameEvent />} />
             <Route path="/learn" element={<LearnPage />} />
             <Route path="/admin/resolve" element={<EventResolutionPage />} />

@@ -256,6 +256,19 @@ const FALLBACK_MARKETS = [
     volume: '$2.75M'
   },
   {
+    id: 'bitcoin-up-july24-2025',
+    title: 'Bitcoin up on July 24 2025?',
+    description: 'Will Bitcoin price be higher at the end of July 24, 2025 (23:59:59 UTC) compared to the start of the day (00:00:00 UTC)? Market resolves to "Yes" if the price is higher, and "No" if the price is lower.',
+    outcomes: [
+      { name: 'Yes', odds: 0.58 },
+      { name: 'No', odds: 0.42 }
+    ],
+    endDate: '2025-07-24T23:59:59Z',
+    category: 'crypto',
+    status: 'active',
+    volume: '$2.75M'
+  },
+  {
     id: 'bitcoin-up-july12-2025',
     title: 'Bitcoin up on July 12 2025?',
     description: 'Will Bitcoin price be higher at the end of July 12, 2025 (23:59:59 UTC) compared to the start of the day (00:00:00 UTC)? Market resolves to "Yes" if the price is higher, and "No" if the price is lower.',
@@ -555,6 +568,7 @@ const CryptoPage = () => {
                        event.id === 'bitcoin-up-july1-2025' ? 'bitcoin-up-july1' : 
                        event.id === 'bitcoin-up-july12-2025' ? 'bitcoin-up-july12' :
                         event.id === 'bitcoin-up-july22-2025' ? 'bitcoin-up-july22' :
+                        event.id === 'bitcoin-up-july24-2025' ? 'bitcoin-up-july24' :
                         event.id === 'bitcoin-up-july12-2025' ? 'bitcoin-up-july12' :
                         'bitcoin-up-down'}`} 
                   className="text-blue-500 text-sm hover:underline"

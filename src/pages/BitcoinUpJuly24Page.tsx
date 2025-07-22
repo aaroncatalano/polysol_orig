@@ -1,12 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, Bitcoin, Info } from 'lucide-react';
+import { ArrowLeft, Bitcoin, TrendingUp, TrendingDown, Info } from 'lucide-react';
 import BetConfirmationModal from '../components/BetConfirmationModal';
 import { placeBet, calculateEstimatedShares, TRADING_FEE } from '../utils/betting';
 import { supabase } from '../utils/database';
 import TransactionStatus from '../components/TransactionStatus';
 
-const Bitcoin122KJunePage = () => {
+const BitcoinUpJuly24Page = () => {
   const [selectedOutcome, setSelectedOutcome] = useState('');
   const [amount, setAmount] = useState<string>('');
   const [isConfirmationOpen, setIsConfirmationOpen] = useState(false);
@@ -16,8 +16,8 @@ const Bitcoin122KJunePage = () => {
   const [volume, setVolume] = useState<string>('');
   const [isLoading, setIsLoading] = useState(true);
   const [outcomes, setOutcomes] = useState<Array<{ id: string; name: string; odds: number }>>([
-    { id: 'placeholder-yes', name: 'Yes', odds: 0.60 },
-    { id: 'placeholder-no', name: 'No', odds: 0.40 }
+    { id: 'placeholder-yes', name: 'Yes', odds: 0.58 },
+    { id: 'placeholder-no', name: 'No', odds: 0.42 }
   ]);
   const [currentPrice, setCurrentPrice] = useState<string | null>(null);
   const [debugMode, setDebugMode] = useState(false);
@@ -36,7 +36,7 @@ const Bitcoin122KJunePage = () => {
     const fetchMarketData = async () => {
       try {
         setIsLoading(true);
-        console.log('Fetching market data for Bitcoin 122K June...');
+        console.log('Fetching market data for Bitcoin Up on July 24 2025...');
         
         // Fetch current Bitcoin price
         try {
@@ -63,7 +63,7 @@ const Bitcoin122KJunePage = () => {
               status
             )
           `)
-          .eq('title', 'Will Bitcoin go over 122K in June?')
+          .eq('title', 'Bitcoin up on July 24 2025?')
           .maybeSingle();
 
         if (marketError) {
@@ -84,7 +84,7 @@ const Bitcoin122KJunePage = () => {
                 status
               )
             `)
-            .ilike('title', '%Bitcoin%122K%June%')
+            .ilike('title', '%Bitcoin%July 24%')
             .eq('category', 'crypto')
             .eq('status', 'active');
           
@@ -121,7 +121,7 @@ const Bitcoin122KJunePage = () => {
             }
           } else {
             console.log('No markets found with LIKE query, using fallback data');
-            setVolume('$3.0M');
+            setVolume('$2.75M');
             
             // Debug info
             setDebugInfo({
@@ -168,7 +168,7 @@ const Bitcoin122KJunePage = () => {
           }
         } else {
           console.log('No market found, using fallback data');
-          setVolume('$3.0M');
+          setVolume('$2.75M');
           
           // Debug info
           setDebugInfo({
@@ -329,19 +329,19 @@ const Bitcoin122KJunePage = () => {
         <div className="lg:col-span-2">
           <div className="bg-[#1A1B1E] rounded-xl p-6 mb-8">
             <img 
-              src="https://images.unsplash.com/photo-1518546305927-5a555bb7020d?auto=format&fit=crop&w=1200&q=80"
-              alt="Bitcoin"
+              src="https://images.unsplash.com/photo-1621761191319-c6fb62004040?auto=format&fit=crop&w=1200&q=80"
+              alt="Bitcoin Chart"
               className="w-full h-64 object-cover rounded-lg mb-6"
             />
             <div className="flex items-center mb-4">
               <Bitcoin className="h-6 w-6 text-yellow-500 mr-2" />
-              <h1 className="text-2xl font-bold">Will Bitcoin go over 122K in June?</h1>
+              <h1 className="text-2xl font-bold">Bitcoin up on July 24 2025?</h1>
             </div>
             <p className="text-gray-400 mb-6">
-              Will the price of Bitcoin (BTC) exceed $122,000 at any point during June 2024? Market resolves to "Yes" if the price on any major exchange exceeds $122,000 before the end of June 2024.
+              Will Bitcoin price be higher at the end of July 24, 2025 (23:59:59 UTC) compared to the start of the day (00:00:00 UTC)? Market resolves to "Yes" if the price is higher, and "No" if the price is lower.
             </p>
             <div className="flex flex-col md:flex-row md:items-center justify-between text-sm text-gray-400 space-y-2 md:space-y-0">
-              <span>Resolution Date: June 30, 2024</span>
+              <span>Resolution Date: July 24, 2025 (11:59 PM UTC)</span>
               {currentPrice && (
                 <span className="bg-[#2C2D31] px-3 py-1 rounded-full">
                   Current Price: {currentPrice}
@@ -368,11 +368,11 @@ const Bitcoin122KJunePage = () => {
           <div className="bg-[#1A1B1E] rounded-xl p-6">
             <h2 className="text-xl font-semibold mb-4">Market Rules</h2>
             <ul className="list-disc list-inside text-gray-400 space-y-2">
-              <li>Market resolves to "Yes" if Bitcoin price exceeds $122,000 on any major exchange (Binance, Coinbase, Kraken) at any point during June 2024</li>
-              <li>Price must be maintained for at least 1 hour to be considered valid</li>
+              <li>Market resolves based on the price difference between 00:00:00 UTC and 23:59:59 UTC on July 24, 2025</li>
+              <li>Price will be determined by the volume-weighted average price across major exchanges (Binance, Coinbase, Kraken)</li>
+              <li>If the price is exactly the same (to 2 decimal places), the market will be voided and all bets refunded</li>
+              <li>Resolution source: CoinGecko API</li>
               <li>All times are in UTC</li>
-              <li>Market will be resolved using data from multiple price oracle sources</li>
-              <li>If price does not exceed $122,000 by June 30, 2024, market resolves to "No"</li>
             </ul>
           </div>
           
@@ -425,7 +425,14 @@ const Bitcoin122KJunePage = () => {
                       onClick={() => setSelectedOutcome(outcome.name)}
                     >
                       <div className="flex justify-between items-center">
-                        <span>{outcome.name}</span>
+                        <div className="flex items-center">
+                          {outcome.name === 'Yes' ? (
+                            <TrendingUp className="h-4 w-4 text-green-500 mr-2" />
+                          ) : (
+                            <TrendingDown className="h-4 w-4 text-red-500 mr-2" />
+                          )}
+                          <span>{outcome.name}</span>
+                        </div>
                         <span className="text-sm">{(outcome.odds * 100).toFixed(0)}%</span>
                       </div>
                     </button>
@@ -497,4 +504,4 @@ const Bitcoin122KJunePage = () => {
   );
 };
 
-export default Bitcoin122KJunePage;
+export default BitcoinUpJuly24Page;
