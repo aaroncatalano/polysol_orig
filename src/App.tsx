@@ -35,22 +35,20 @@ function App() {
             <Route path="/sports" element={<SportsPage />} />
             <Route path="/politics" element={<PoliticsPage />} />
             <Route path="/crypto" element={<CryptoPage />} />
-            <Route path="/politics/trump-ukraine" element={<TrumpUkraineEvent />} />
             <Route path="/politics/nyc-mayor" element={<NYCMayorPage />} />
-            <Route path="/sports/epl-winner" element={<EPLWinnerEvent />} />
-            <Route path="/sports/ncaa-tournament" element={<NCAATournamentEvent />} />
-            <Route path="/sports/champions-league" element={<ChampionsLeaguePage />} />
             <Route path="/sports/ravens-bills" element={<RavensBillsPage />} />
             <Route path="/sports/vikings-bears" element={<VikingsBearsPage />} />
             <Route path="/sports/liverpool-bournemouth" element={<LiverpoolBournemouthPage />} />
             <Route path="/sports/super-bowl-2026" element={<SuperBowl2026Page />} />
+            <Route path="/sports/eagles-vs-cowboys" element={<EaglesVsCowboysPage />} />
             <Route path="/crypto/bitcoin-prediction" element={<BitcoinPredictionPage />} />
             <Route path="/crypto/bitcoin-up-down" element={<BitcoinUpDownPage />} />
+            <Route path="/crypto/bitcoin-price-2025" element={<BitcoinPrice2025Page />} />
             <Route path="/crypto/bitcoin-up-july12" element={<BitcoinUpJuly12Page />} />
             <Route path="/crypto/bitcoin-up-july24" element={<BitcoinUpJuly24Page />} />
+            <Route path="/crypto/bitcoin-up-august1" element={<BitcoinUpAugust1Page />} />
             <Route path="/game/:id" element={<GameEvent />} />
             <Route path="/learn" element={<LearnPage />} />
-            <Route path="/admin/resolve" element={<EventResolutionPage />} />
           </Routes>
         </main>
         <Footer />
