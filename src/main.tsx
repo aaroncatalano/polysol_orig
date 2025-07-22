@@ -1,22 +1,9 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import './polyfills';
 import App from './App.tsx';
 import './index.css';
 import { supabase, initializeDatabase } from './utils/database.ts';
-
-// Set up Buffer and process polyfills
-import { Buffer } from 'buffer';
-import process from 'process';
-
-// Set up global polyfills before anything else
-if (typeof window !== 'undefined') {
-  window.Buffer = Buffer;
-  window.process = process;
-  window.global = window;
-}
-
-globalThis.Buffer = Buffer;
-globalThis.process = process;
 
 // Initialize application
 async function initApp() {

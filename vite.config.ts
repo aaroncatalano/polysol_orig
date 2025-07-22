@@ -6,8 +6,10 @@ const envPlugin = {
   name: 'env-config-plugin',
   config: () => ({
     define: {
-      'global': 'globalThis',
-      'process.env': process.env
+      global: 'globalThis',
+      'process.env': process.env,
+      Buffer: 'Buffer',
+      process: 'process'
     }
   })
 };
@@ -50,7 +52,9 @@ export default defineConfig({
   optimizeDeps: {
     esbuildOptions: {
       define: {
-        global: 'globalThis'
+        global: 'globalThis',
+        Buffer: 'Buffer',
+        process: 'process'
       }
     },
     include: [
