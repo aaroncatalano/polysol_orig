@@ -27,7 +27,7 @@ const FALLBACK_VOLUMES = {
   'Bitcoin up on August 1 2025?': 2750000,
   'Bitcoin up on July 1 2025?': 2750000,
   'Bitcoin up on July 3 2025?': 2750000,
-  'Bitcoin up on July 12 2025?': 2750000
+  'Bitcoin up on July 12 2025?': 2750000,
   'Bitcoin up on July 22 2025?': 2750000
 };
 
