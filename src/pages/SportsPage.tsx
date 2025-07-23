@@ -274,11 +274,7 @@ const SportsPage = () => {
   const renderMarketCard = (market: Market) => (
     <Link
       key={market.id}
-      to={market.title === 'Super Bowl LX Winner' ? '/sports/super-bowl-2026' : 
-          market.title === 'Philadelphia Eagles vs Dallas Cowboys' ? '/sports/eagles-vs-cowboys' :
-          market.title === 'Baltimore Ravens at Buffalo Bills' ? '/sports/ravens-vs-bills' :
-          market.title === 'Minnesota Vikings at Chicago Bears' ? '/sports/vikings-vs-bears' :
-          `/game/${market.id}`}
+      to={`/game/${market.id}`}
       className="bg-[#2C2D31] p-4 rounded-lg hover:bg-[#3C3D41] transition-colors"
     >
       <h3 className="text-lg font-semibold mb-2">{market.title}</h3>
