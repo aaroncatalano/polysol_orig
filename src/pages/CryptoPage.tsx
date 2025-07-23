@@ -418,8 +418,8 @@ const CryptoPage = () => {
       return;
     }
 
-    const amount = parseFloat(betAmount);
-    if (!amount || amount <= 0) {
+    const parsedAmount = parseFloat(betAmount);
+    if (!parsedAmount || parsedAmount <= 0) {
       setError('Please enter a valid amount');
       return;
     }
@@ -443,13 +443,13 @@ const CryptoPage = () => {
       const outcome = market.outcomes.find(o => o.name === selectedOutcome);
       if (!outcome) throw new Error('Outcome not found');
 
-      const amount = parseFloat(betAmount);
-      const shares = calculateEstimatedShares(amount, outcome.odds);
+      const parsedAmount = parseFloat(betAmount);
+      const shares = calculateEstimatedShares(parsedAmount, outcome.odds);
 
       await placeBet({
         marketId: selectedMarket,
         outcome: outcome.name,
-        amount,
+        amount: parsedAmount,
         odds: outcome.odds,
         estimatedPayout: shares
       });
@@ -646,12 +646,12 @@ const CryptoPage = () => {
         onConfirm={handleBetConfirm}
         betDetails={{
           outcome: selectedOutcome || '',
-          amount: parsedAmount,
+          amount: parseFloat(betAmount || '0'),
           estimatedShares: calculateEstimatedShares(
-            parsedAmount,
-            selectedOdds
+            parseFloat(betAmount || '0'),
+            markets.find(m => m.id === selectedMarket)?.outcomes.find(o => o.name === selectedOutcome)?.odds || 0
           ),
-          tradingFee: tradingFee
+          tradingFee: parseFloat(betAmount || '0') * TRADING_FEE
         }}
       />
 
