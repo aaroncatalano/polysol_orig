@@ -53,8 +53,8 @@ export default defineConfig({
     esbuildOptions: {
       define: {
         global: 'globalThis',
-        Buffer: 'Buffer',
-        process: 'process'
+        Buffer: 'globalThis.Buffer',
+        process: 'globalThis.process'
       }
     },
     include: [

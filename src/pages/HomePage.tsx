@@ -271,6 +271,7 @@ const HomePage = () => {
           </Link>
         )}
 
+        {isMarketActive('Bitcoin up on August 1 2025?') && (
           <Link 
             to="/crypto/bitcoin-up-august1"
             className="bg-[#1A1B1E] rounded-lg overflow-hidden hover:bg-[#2C2D31] transition-colors group"
@@ -299,7 +300,7 @@ const HomePage = () => {
           </Link>
         )}
 
-        {isMarketActive('Bitcoin up on August 1 2025?') && (
+        {isMarketActive('Bitcoin up on June 22 2025?') && (
           <Link 
             to="/crypto/bitcoin-up-june22"
             className="bg-[#1A1B1E] rounded-lg overflow-hidden hover:bg-[#2C2D31] transition-colors group"
