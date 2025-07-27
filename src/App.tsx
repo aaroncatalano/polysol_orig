@@ -73,6 +73,7 @@ const importBitcoinPrice2025Page = () => import('./pages/BitcoinPrice2025Page').
 const importBitcoinUpJuly22Page = () => import('./pages/BitcoinUpJuly22Page').catch(() => ({ default: () => <div>Bitcoin July 22 page unavailable</div> }));
 const importBitcoinUpJuly24Page = () => import('./pages/BitcoinUpJuly24Page').catch(() => ({ default: () => <div>Bitcoin July 24 page unavailable</div> }));
 const importBitcoinUpAugust1Page = () => import('./pages/BitcoinUpAugust1Page').catch(() => ({ default: () => <div>Bitcoin August 1 page unavailable</div> }));
+const importMLBWorldSeriesPage = () => import('./pages/MLBWorldSeriesPage').catch(() => ({ default: () => <div>MLB World Series page unavailable</div> }));
 const importGameEvent = () => import('./pages/GameEvent').catch(() => ({ default: () => <div>Game event page unavailable</div> }));
 
 function App() {
@@ -144,6 +145,10 @@ function App() {
               <Route 
                 path="/crypto/bitcoin-up-august1" 
                 element={<LazyPage importFunc={importBitcoinUpAugust1Page} />} 
+              />
+              <Route 
+                path="/sports/mlb-world-series" 
+                element={<LazyPage importFunc={importMLBWorldSeriesPage} />} 
               />
               <Route 
                 path="/game/:id" 
