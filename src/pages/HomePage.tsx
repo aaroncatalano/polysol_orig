@@ -25,9 +25,6 @@ const FALLBACK_VOLUMES = {
   'Bitcoin up on June 22 2025?': 2750000,
   'Bitcoin up on June 23 2025?': 2750000,
   'Bitcoin up on August 1 2025?': 2750000,
-  'Bitcoin up on July 1 2025?': 2750000,
-  'Bitcoin up on July 3 2025?': 2750000,
-  'Bitcoin up on July 12 2025?': 2750000,
   'Bitcoin up on July 22 2025?': 2750000,
   'Bitcoin up on July 24 2025?': 2750000,
 };
@@ -69,7 +66,6 @@ const HomePage = () => {
             'Russia and Ukraine agree to ceasefire by June 29 2025',
             'Next president of South Korea',
             'Next Prime Minister of Canada',
-            'Will Bitcoin price go over $120K by June 25th?',
             'What price will Bitcoin hit in 2025?',
             'Bitcoin Price Direction on May 12',
             'Bitcoin Up or Down on May 24?',
@@ -85,11 +81,6 @@ const HomePage = () => {
             'Bitcoin up on June 23 2025?',
             'Bitcoin up on July 22 2025?',
             'Bitcoin up on August 1 2025?',
-            'Bitcoin up on July 1 2025?',
-            'Bitcoin up on July 3 2025?',
-            'Bitcoin up on July 24 2025?',
-            'Bitcoin up on July 12 2025?',
-            'Bitcoin up on July 24 2025?',
           ]);
 
         if (error) throw error;
@@ -280,36 +271,6 @@ const HomePage = () => {
           </Link>
         )}
 
-        {!isMarketActive('Bitcoin up on July 1 2025?') && isMarketActive('Bitcoin up on July 3 2025?') && (
-          <Link 
-            to="/crypto/bitcoin-up-july3"
-            className="bg-[#1A1B1E] rounded-lg overflow-hidden hover:bg-[#2C2D31] transition-colors group"
-          >
-            <div className="h-40 overflow-hidden">
-              <img 
-                src="https://images.unsplash.com/photo-1621761191319-c6fb62004040?auto=format&fit=crop&w=600&q=80"
-                alt="Bitcoin Chart"
-                className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform"
-              />
-            </div>
-            <div className="p-4">
-              <div className="flex items-center space-x-2 mb-2">
-                <Bitcoin className="h-4 w-4 text-yellow-500" />
-                <h3 className="text-base font-semibold">Bitcoin Up on July 3</h3>
-              </div>
-              <div className="flex items-center justify-between text-sm">
-                <span className="text-blue-500">
-                  {formatVolume(marketVolumes['Bitcoin up on July 3 2025?'] || 2750000)}
-                </span>
-                <span className="bg-green-500/10 text-green-500 px-2 py-0.5 rounded-full text-xs">
-                  Active
-                </span>
-              </div>
-            </div>
-          </Link>
-        )}
-
-        {!isMarketActive('Bitcoin up on July 1 2025?') && !isMarketActive('Bitcoin up on July 3 2025?') && isMarketActive('Bitcoin up on August 1 2025?') && (
           <Link 
             to="/crypto/bitcoin-up-august1"
             className="bg-[#1A1B1E] rounded-lg overflow-hidden hover:bg-[#2C2D31] transition-colors group"
@@ -338,7 +299,7 @@ const HomePage = () => {
           </Link>
         )}
 
-        {!isMarketActive('Bitcoin up on July 1 2025?') && !isMarketActive('Bitcoin up on July 3 2025?') && !isMarketActive('Bitcoin up on August 1 2025?') && isMarketActive('Bitcoin up on June 22 2025?') && (
+        {isMarketActive('Bitcoin up on August 1 2025?') && (
           <Link 
             to="/crypto/bitcoin-up-june22"
             className="bg-[#1A1B1E] rounded-lg overflow-hidden hover:bg-[#2C2D31] transition-colors group"
@@ -531,77 +492,6 @@ const HomePage = () => {
               </Link>
             )}
 
-            {isMarketActive('Will Bitcoin price go over $120K by June 25th?') && (
-              <Link 
-                to="/crypto/bitcoin-prediction"
-                className="block bg-[#1A1B1E] p-3 rounded-lg hover:bg-[#2C2D31] transition-colors"
-              >
-                <div className="flex justify-between items-center mb-1">
-                  <span className="font-medium">BTC Over $120K by June 25th</span>
-                  <span className="text-blue-500 text-sm">
-                    {formatVolume(marketVolumes['Will Bitcoin price go over $120K by June 25th?'] || 3750000)}
-                  </span>
-                </div>
-                <div className="text-sm text-gray-400">Yes leading at 60%</div>
-              </Link>
-            )}
-            
-            {isMarketActive('Bitcoin up on July 1 2025?') && (
-              <Link 
-                to="/crypto/bitcoin-up-july1"
-                className="block bg-[#1A1B1E] p-3 rounded-lg hover:bg-[#2C2D31] transition-colors"
-              >
-                <div className="flex justify-between items-center mb-1">
-                  <span className="font-medium">BTC Up on July 1, 2025</span>
-                  <span className="text-blue-500 text-sm">
-                    {formatVolume(marketVolumes['Bitcoin up on July 1 2025?'] || 2750000)}
-                  </span>
-                </div>
-                <div className="text-sm text-gray-400">No favored at 60%</div>
-              </Link>
-            )}
-            <Link 
-              to="/crypto/bitcoin-up-july12"
-              className="block bg-[#1A1B1E] p-3 rounded-lg hover:bg-[#2C2D31] transition-colors"
-            >
-              <div className="flex justify-between items-center mb-1">
-                <span className="font-medium">BTC Up on July 12, 2025</span>
-                <span className="text-blue-500 text-sm">
-                  {formatVolume(marketVolumes['Bitcoin up on July 12 2025?'] || 2750000)}
-                </span>
-              </div>
-              <div className="text-sm text-gray-400">No favored at 65%</div>
-            </Link>
-
-            {isMarketActive('Bitcoin up on July 12 2025?') && (
-              <Link 
-                to="/crypto/bitcoin-up-july12"
-                className="block bg-[#1A1B1E] p-3 rounded-lg hover:bg-[#2C2D31] transition-colors"
-              >
-                <div className="flex justify-between items-center mb-1">
-                  <span className="font-medium">BTC Up on July 12, 2025</span>
-                  <span className="text-blue-500 text-sm">
-                    {formatVolume(marketVolumes['Bitcoin up on July 12 2025?'] || 2750000)}
-                  </span>
-                </div>
-                <div className="text-sm text-gray-400">No favored at 65%</div>
-              </Link>
-            )}
-
-            {isMarketActive('Bitcoin up on July 3 2025?') && (
-              <Link 
-                to="/crypto/bitcoin-up-july3"
-                className="block bg-[#1A1B1E] p-3 rounded-lg hover:bg-[#2C2D31] transition-colors"
-              >
-                <div className="flex justify-between items-center mb-1">
-                  <span className="font-medium">BTC Up on July 3, 2025</span>
-                  <span className="text-blue-500 text-sm">
-                    {formatVolume(marketVolumes['Bitcoin up on July 3 2025?'] || 2750000)}
-                  </span>
-                </div>
-                <div className="text-sm text-gray-400">Yes favored at 60%</div>
-              </Link>
-            )}
           </div>
         </div>
       </div>
