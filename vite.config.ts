@@ -7,9 +7,7 @@ const envPlugin = {
   config: () => ({
     define: {
       global: 'globalThis',
-      'process.env': process.env,
-      Buffer: 'Buffer',
-      process: 'process'
+      'process.env': process.env
     }
   })
 };
