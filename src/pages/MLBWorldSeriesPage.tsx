@@ -139,6 +139,11 @@ const MLBWorldSeriesPage = () => {
   };
 
   const handleBetConfirm = async () => {
+    if (!selectedOutcome) {
+      setError('Please select a team');
+      return;
+    }
+    
     try {
       setIsProcessing(true);
       setTransactionStatus({
@@ -148,7 +153,7 @@ const MLBWorldSeriesPage = () => {
       });
 
       await placeBet({
-        marketId: marketId || 'fallback-id',
+        marketId: marketId || 'mlb-world-series-2025',
         outcome: selectedOutcome,
         amount: parsedAmount,
         odds: selectedOdds,
@@ -223,7 +228,19 @@ const MLBWorldSeriesPage = () => {
             
             {error && (
               <div className="bg-red-500/10 text-red-500 p-4 rounded-lg mb-4">
-                {error}
+                <div className="flex items-center">
+                  <Info className="h-5 w-5 mr-2 flex-shrink-0" />
+                  {error}
+                </div>
+              </div>
+            )}
+            
+            {!marketId && !isLoading && (
+              <div className="bg-yellow-500/10 text-yellow-500 p-4 rounded-lg mb-4">
+                <div className="flex items-center">
+                  <Info className="h-5 w-5 mr-2 flex-shrink-0" />
+                  Using demo data - market not found in database
+                </div>
               </div>
             )}
             
@@ -269,14 +286,14 @@ const MLBWorldSeriesPage = () => {
 
               <button 
                 className={`w-full py-3 rounded-lg transition-colors ${
-                  isProcessing
+                  isProcessing || !selectedOutcome
                     ? 'bg-gray-600 cursor-not-allowed'
                     : 'bg-blue-600 hover:bg-blue-700'
                 }`}
                 onClick={handleBetSubmit}
-                disabled={isProcessing}
+                disabled={isProcessing || !selectedOutcome}
               >
-                {isProcessing ? 'Processing...' : 'Place Bet'}
+                {isProcessing ? 'Processing...' : !selectedOutcome ? 'Select a Team' : 'Place Bet'}
               </button>
 
               <div className="text-sm text-gray-400">
