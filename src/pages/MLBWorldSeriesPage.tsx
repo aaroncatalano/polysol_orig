@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, Trophy } from 'lucide-react';
+import { ArrowLeft, Trophy, Info } from 'lucide-react';
 import { supabase } from '../utils/database';
 import BetConfirmationModal from '../components/BetConfirmationModal';
 import TransactionStatus from '../components/TransactionStatus';
@@ -23,14 +23,14 @@ const FALLBACK_OUTCOMES = [
 
 const MLBWorldSeriesPage = () => {
   const [selectedOutcome, setSelectedOutcome] = useState('');
-  const [amount, setAmount] = useState('');
+  const [amount, setAmount] = useState<string>('');
   const [isConfirmationOpen, setIsConfirmationOpen] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
   const [marketId, setMarketId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [volume, setVolume] = useState<string>('');
   const [isLoading, setIsLoading] = useState(true);
-  const [outcomes, setOutcomes] = useState(FALLBACK_OUTCOMES);
+  const [outcomes, setOutcomes] = useState<Array<{ name: string; odds: number }>>(FALLBACK_OUTCOMES);
   const [transactionStatus, setTransactionStatus] = useState<{
     isOpen: boolean;
     status: 'processing' | 'success' | 'error';
@@ -45,32 +45,65 @@ const MLBWorldSeriesPage = () => {
     const fetchMarketData = async () => {
       try {
         setIsLoading(true);
+        console.log('Fetching MLB World Series market data...');
+        
+        setIsLoading(true);
         const { data: market, error: marketError } = await supabase
           .from('markets')
           .select(`
             id,
+            title,
             volume,
             outcomes (
+              id,
               name,
-              odds
+              odds,
+              status
             )
           `)
           .eq('title', 'World Series Champion 2025')
-          .single();
+          .maybeSingle();
 
-        if (marketError) throw marketError;
+        if (marketError) {
+          console.error('Error fetching market:', marketError);
+          // Continue with fallback data
+          setVolume('$5.0M');
+          setSelectedOutcome(FALLBACK_OUTCOMES[0].name);
+          setIsLoading(false);
+          return;
+        }
+        
         if (market) {
+          console.log('Found MLB World Series market:', market);
           setMarketId(market.id);
           setVolume(formatVolume(market.volume));
+          
           if (market.outcomes && market.outcomes.length > 0) {
-            setOutcomes(market.outcomes);
-            setSelectedOutcome(market.outcomes[0].name);
+            const activeOutcomes = market.outcomes.filter(o => o.status === 'active');
+            if (activeOutcomes.length > 0) {
+              setOutcomes(activeOutcomes);
+              setSelectedOutcome(activeOutcomes[0].name);
+            } else {
+              console.log('No active outcomes found, using fallback');
+              setOutcomes(FALLBACK_OUTCOMES);
+              setSelectedOutcome(FALLBACK_OUTCOMES[0].name);
+            }
+          } else {
+            console.log('No outcomes found, using fallback');
+            setOutcomes(FALLBACK_OUTCOMES);
+            setSelectedOutcome(FALLBACK_OUTCOMES[0].name);
           }
+        } else {
+          console.log('No market found, using fallback data');
+          setVolume('$5.0M');
+          setSelectedOutcome(FALLBACK_OUTCOMES[0].name);
         }
-        setIsLoading(false);
       } catch (err: any) {
         console.error('Error fetching market:', err);
+        setError('Failed to load market data');
         setVolume('$5.0M');
+        setSelectedOutcome(FALLBACK_OUTCOMES[0].name);
+      } finally {
         setIsLoading(false);
       }
     };

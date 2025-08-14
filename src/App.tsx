@@ -76,6 +76,9 @@ const importBitcoinUpAugust1Page = () => import('./pages/BitcoinUpAugust1Page').
 const importMLBWorldSeriesPage = () => import('./pages/MLBWorldSeriesPage').catch(() => ({ default: () => <div>MLB World Series page unavailable</div> }));
 const importGameEvent = () => import('./pages/GameEvent').catch(() => ({ default: () => <div>Game event page unavailable</div> }));
 
+// Import the page directly instead of lazy loading for critical pages
+import MLBWorldSeriesPage from './pages/MLBWorldSeriesPage';
+
 function App() {
   return (
     <ErrorBoundary>
@@ -148,7 +151,7 @@ function App() {
               />
               <Route 
                 path="/sports/mlb-world-series" 
-                element={<LazyPage importFunc={importMLBWorldSeriesPage} />} 
+                element={<MLBWorldSeriesPage />} 
               />
               <Route 
                 path="/game/:id" 
