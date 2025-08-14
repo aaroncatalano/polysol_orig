@@ -76,6 +76,7 @@ const importBitcoinUpAugust1Page = () => import('./pages/BitcoinUpAugust1Page').
 const importMLBWorldSeriesPage = () => import('./pages/MLBWorldSeriesPage').catch(() => ({ default: () => <div>MLB World Series page unavailable</div> }));
 const importGameEvent = () => import('./pages/GameEvent').catch(() => ({ default: () => <div>Game event page unavailable</div> }));
 const importPresidential2028Page = () => import('./pages/Presidential2028Page').catch(() => ({ default: () => <div>2028 Presidential Election page unavailable</div> }));
+const importChiefsChargersPage = () => import('./pages/ChiefsChargersPage').catch(() => ({ default: () => <div>Chiefs vs Chargers page unavailable</div> }));
 
 // Import the page directly instead of lazy loading for critical pages
 import MLBWorldSeriesPage from './pages/MLBWorldSeriesPage';
@@ -156,7 +157,7 @@ function App() {
               />
               <Route 
                 path="/sports/chiefs-vs-chargers" 
-                element={<ChiefsChargersPage />} 
+                element={<LazyPage importFunc={importChiefsChargersPage} />} 
               />
               <Route 
                 path="/politics/2028-presidential-election" 
