@@ -25,9 +25,10 @@
     "create-bitcoin-updown-june4": "node --loader ts-node/esm scripts/create-bitcoin-updown-june4.ts",
     "resolve-expired-markets": "node --loader ts-node/esm scripts/resolve-expired-markets.ts",
     "automation-manager": "node --loader ts-node/esm scripts/automation-manager.ts",
-    "create-daily-bitcoin": "npm run automation-manager -- --action create",
-    "resolve-daily-bitcoin": "npm run automation-manager -- --action resolve",
-    "automation-status": "npm run automation-manager -- --action status"
+    "create-daily-bitcoin": "node scripts/automation-manager.ts --action create",
+    "resolve-daily-bitcoin": "node scripts/automation-manager.ts --action resolve",
+    "automation-status": "node scripts/automation-manager.ts --action status",
+    "create-bitcoin-simple": "node scripts/create-simple-bitcoin-event.js"
   },
   "dependencies": {
     "@solana/spl-token": "^0.3.9",
