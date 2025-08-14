@@ -372,10 +372,10 @@ const EaglesVsCowboysPage = () => {
               <h1 className="text-2xl font-bold">Philadelphia Eagles vs Dallas Cowboys</h1>
             </div>
             <p className="text-gray-400 mb-6">
-              NFL game between Philadelphia Eagles and Dallas Cowboys on September 4, 2024. Place your bets on which team will win this exciting matchup.
+              NFL game between Philadelphia Eagles and Dallas Cowboys on September 4, 2025. Place your bets on which team will win this exciting matchup.
             </p>
             <div className="flex flex-col md:flex-row md:items-center justify-between text-sm text-gray-400 space-y-2 md:space-y-0">
-              <span>Game Date: September 4, 2024 at 8:20 PM ET</span>
+              <span>Game Date: September 4, 2025 at 8:20 PM ET</span>
               <span>Venue: AT&T Stadium, Arlington, TX</span>
               {isLoading ? (
                 <span className="animate-pulse bg-gray-700 h-5 w-20 rounded"></span>
