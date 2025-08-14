@@ -1,8 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Search, Trophy, Percent as Soccer, ShoppingBasket as Basketball, Baseline as Baseball } from 'lucide-react';
+import { Search, Trophy, Percent as Soccer, ShoppingBasket as Basketball, Baseline as Baseball, Info, AlertCircle } from 'lucide-react';
 import { formatVolume } from '../utils/markets';
 import { supabase } from '../utils/database';
+import BetConfirmationModal from '../components/BetConfirmationModal';
+import TransactionStatus from '../components/TransactionStatus';
+import { placeBet, calculateEstimatedShares, TRADING_FEE } from '../utils/betting';
 
 // Fallback data for when database connection fails
 const FALLBACK_MARKETS = [
@@ -193,6 +196,22 @@ const SportsPage = () => {
   const [markets, setMarkets] = useState<Market[]>(FALLBACK_MARKETS);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [selectedOutcomes, setSelectedOutcomes] = useState<Record<string, string>>({});
+  const [betAmounts, setBetAmounts] = useState<Record<string, string>>({});
+  const [isConfirmationOpen, setIsConfirmationOpen] = useState(false);
+  const [isProcessing, setIsProcessing] = useState(false);
+  const [selectedMarket, setSelectedMarket] = useState<string | null>(null);
+  const [selectedOutcome, setSelectedOutcome] = useState<string>('');
+  const [betAmount, setBetAmount] = useState<string>('');
+  const [transactionStatus, setTransactionStatus] = useState<{
+    isOpen: boolean;
+    status: 'processing' | 'success' | 'error';
+    message: string;
+  }>({
+    isOpen: false,
+    status: 'processing',
+    message: ''
+  });
 
   useEffect(() => {
     const fetchMarkets = async () => {
@@ -272,23 +291,29 @@ const SportsPage = () => {
   };
 
   const renderMarketCard = (market: Market) => (
-    <Link
+    <div
       key={market.id}
-      to={`/game/${market.id}`}
       className="bg-[#2C2D31] p-4 rounded-lg hover:bg-[#3C3D41] transition-colors"
     >
-      <h3 className="text-lg font-semibold mb-2">{market.title}</h3>
+      <Link to={`/game/${market.id}`} className="block">
+        <h3 className="text-lg font-semibold mb-2">{market.title}</h3>
+      </Link>
       <p className="text-gray-400 text-sm mb-4">{market.description}</p>
       
       <div className="space-y-2 mb-4">
         {market.outcomes.slice(0, 3).map(outcome => (
-          <div 
+          <button
             key={outcome.id}
-            className="flex justify-between items-center text-sm p-2 rounded bg-[#1A1B1E]"
+            className={`w-full flex justify-between items-center text-sm p-2 rounded transition-colors ${
+              selectedOutcomes[market.id] === outcome.name
+                ? 'bg-blue-600'
+                : 'bg-[#1A1B1E] hover:bg-[#2C2D31]'
+            }`}
+            onClick={() => handleOutcomeSelect(market.id, outcome.name)}
           >
             <span>{outcome.name}</span>
             <span className="text-green-500">{(outcome.odds * 100).toFixed(0)}%</span>
-          </div>
+          </button>
         ))}
         {market.outcomes.length > 3 && (
           <div className="text-center text-sm text-gray-400 mt-2">
@@ -296,6 +321,54 @@ const SportsPage = () => {
           </div>
         )}
       </div>
+
+      {selectedOutcomes[market.id] && (
+        <div className="mt-4 p-4 bg-[#1A1B1E] rounded-lg">
+          <div className="flex items-center space-x-4">
+            <div className="flex-1">
+              <input
+                type="number"
+                placeholder="Enter amount in USDC"
+                className="w-full bg-[#2C2D31] text-white px-4 py-2 rounded-lg"
+                value={betAmounts[market.id] || ''}
+                onChange={(e) => setBetAmounts(prev => ({
+                  ...prev,
+                  [market.id]: e.target.value
+                }))}
+              />
+            </div>
+            <button
+              className={`px-6 py-2 rounded-lg transition-colors ${
+                isProcessing
+                  ? 'bg-gray-600 cursor-not-allowed'
+                  : 'bg-blue-600 hover:bg-blue-700'
+              }`}
+              onClick={() => handleBetSubmit(market.id)}
+              disabled={isProcessing}
+            >
+              Place Bet
+            </button>
+          </div>
+
+          {betAmounts[market.id] && (
+            <div className="mt-3 text-sm text-gray-400">
+              <div className="flex justify-between mb-1">
+                <span>Trading Fee (4%)</span>
+                <span>{(parseFloat(betAmounts[market.id]) * TRADING_FEE).toFixed(2)} USDC</span>
+              </div>
+              <div className="flex justify-between">
+                <span>Potential Payout</span>
+                <span className="text-green-500">
+                  {calculateEstimatedShares(
+                    parseFloat(betAmounts[market.id]),
+                    market.outcomes.find(o => o.name === selectedOutcomes[market.id])?.odds || 0
+                  ).toFixed(2)} USDC
+                </span>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
 
       <div className="flex flex-col space-y-2 text-sm">
         <div className="flex justify-between items-center">
@@ -308,8 +381,95 @@ const SportsPage = () => {
           {formatDate(market.start_time)}
         </div>
       </div>
-    </Link>
+    </div>
   );
+
+  const handleOutcomeSelect = (marketId: string, outcomeName: string) => {
+    setSelectedOutcomes(prev => ({
+      ...prev,
+      [marketId]: outcomeName
+    }));
+  };
+
+  const handleBetSubmit = async (marketId: string) => {
+    const outcome = selectedOutcomes[marketId];
+    const amount = betAmounts[marketId];
+    
+    if (!outcome || !amount) {
+      setError('Please select an outcome and enter a bet amount');
+      return;
+    }
+
+    const parsedAmount = parseFloat(amount);
+    if (!parsedAmount || parsedAmount <= 0) {
+      setError('Please enter a valid amount');
+      return;
+    }
+
+    setError(null);
+    setSelectedMarket(marketId);
+    setSelectedOutcome(outcome);
+    setBetAmount(amount);
+    setIsConfirmationOpen(true);
+  };
+
+  const handleBetConfirm = async () => {
+    try {
+      setIsProcessing(true);
+      setTransactionStatus({
+        isOpen: true,
+        status: 'processing',
+        message: 'Processing your bet...'
+      });
+
+      const market = markets.find(m => m.id === selectedMarket);
+      if (!market) throw new Error('Market not found');
+
+      const outcome = market.outcomes.find(o => o.name === selectedOutcome);
+      if (!outcome) throw new Error('Outcome not found');
+
+      const parsedAmount = parseFloat(betAmount);
+      const shares = calculateEstimatedShares(parsedAmount, outcome.odds);
+
+      await placeBet({
+        marketId: selectedMarket,
+        outcome: outcome.name,
+        amount: parsedAmount,
+        odds: outcome.odds,
+        estimatedPayout: shares
+      });
+
+      setTransactionStatus({
+        isOpen: true,
+        status: 'success',
+        message: 'Your bet has been placed successfully!'
+      });
+
+      setBetAmount('');
+      setSelectedOutcome('');
+      setSelectedMarket(null);
+      setSelectedOutcomes(prev => {
+        const updated = { ...prev };
+        delete updated[selectedMarket!];
+        return updated;
+      });
+      setBetAmounts(prev => {
+        const updated = { ...prev };
+        delete updated[selectedMarket!];
+        return updated;
+      });
+      setIsConfirmationOpen(false);
+      
+    } catch (error: any) {
+      setTransactionStatus({
+        isOpen: true,
+        status: 'error',
+        message: error.message || 'Failed to place bet'
+      });
+    } finally {
+      setIsProcessing(false);
+    }
+  };
 
   if (isLoading) {
     return (
@@ -341,6 +501,12 @@ const SportsPage = () => {
 
       {error && (
         <div className="bg-red-500/10 text-red-500 p-4 rounded-lg mb-6 flex items-center">
+          <Info className="h-5 w-5 mr-2 flex-shrink-0" />
+          {error}
+        </div>
+      )}
+      {error && (
+        <div className="bg-red-500/10 text-red-500 p-4 rounded-lg mb-6 flex items-center">
           <AlertCircle className="h-5 w-5 mr-2 flex-shrink-0" />
           {error}
         </div>
@@ -352,13 +518,14 @@ const SportsPage = () => {
         </div>
       )}
       
-      {!isLoading && !error && filteredMarkets.length === 0 && (
+      {!isLoading && filteredMarkets.length === 0 && (
         <div className="text-center py-12">
           <p className="text-gray-400">No markets found matching your search criteria.</p>
         </div>
       )}
 
-      {!isLoading && filteredMarkets.length > 0 && <div className="space-y-8">
+      {!isLoading && filteredMarkets.length > 0 && (
+      <div className="space-y-8">
         {/* Premier League Games */}
         <div className="bg-[#1A1B1E] rounded-xl p-6">
           <div className="flex items-center justify-between mb-6">
@@ -456,7 +623,30 @@ const SportsPage = () => {
               .map(renderMarketCard)}
           </div>
         </div>
-      </div>}
+      </div>
+      )}
+
+      <BetConfirmationModal
+        isOpen={isConfirmationOpen}
+        onClose={() => setIsConfirmationOpen(false)}
+        onConfirm={handleBetConfirm}
+        betDetails={{
+          outcome: selectedOutcome || '',
+          amount: parseFloat(betAmount || '0'),
+          estimatedShares: calculateEstimatedShares(
+            parseFloat(betAmount || '0'),
+            markets.find(m => m.id === selectedMarket)?.outcomes.find(o => o.name === selectedOutcome)?.odds || 0
+          ),
+          tradingFee: parseFloat(betAmount || '0') * TRADING_FEE
+        }}
+      />
+
+      <TransactionStatus
+        isOpen={transactionStatus.isOpen}
+        status={transactionStatus.status}
+        message={transactionStatus.message}
+        onClose={() => setTransactionStatus(prev => ({ ...prev, isOpen: false }))}
+      />
     </div>
   );
 };
