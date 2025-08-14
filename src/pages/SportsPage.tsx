@@ -171,6 +171,20 @@ const FALLBACK_MARKETS = [
       { id: 'man-utd-arsenal-2', name: 'Arsenal', odds: 0.35, status: 'active' },
       { id: 'man-utd-arsenal-3', name: 'Draw', odds: 0.05, status: 'active' }
     ]
+  },
+  {
+    id: 'sports-10',
+    title: 'Kansas City Chiefs vs Los Angeles Chargers',
+    description: 'NFL game between Kansas City Chiefs and Los Angeles Chargers on September 5, 2025. Chiefs are 3-point favorites.',
+    category: 'sports',
+    status: 'active',
+    volume: 3500000,
+    start_time: '2025-09-05T20:00:00-04:00',
+    end_time: '2025-09-06T00:01:00-04:00',
+    outcomes: [
+      { id: 'chiefs-chargers-1', name: 'Kansas City Chiefs -3', odds: 0.40, status: 'active' },
+      { id: 'chiefs-chargers-2', name: 'Los Angeles Chargers +3', odds: 0.60, status: 'active' }
+    ]
   }
 ];
 

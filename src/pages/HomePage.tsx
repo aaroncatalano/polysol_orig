@@ -369,6 +369,19 @@ const HomePage = () => {
               </Link>
             )}
 
+            <Link 
+              to="/sports/chiefs-vs-chargers"
+              className="block bg-[#1A1B1E] p-3 rounded-lg hover:bg-[#2C2D31] transition-colors"
+            >
+              <div className="flex justify-between items-center mb-1">
+                <span className="font-medium">Chiefs vs Chargers - Sept 5</span>
+                <span className="text-blue-500 text-sm">
+                  {formatVolume(marketVolumes['Kansas City Chiefs vs Los Angeles Chargers'] || 3500000)}
+                </span>
+              </div>
+              <div className="text-sm text-gray-400">Chargers favored at 60%</div>
+            </Link>
+
             {isMarketActive('Minnesota Vikings at Chicago Bears') && (
               <Link 
                 to="/sports/vikings-vs-bears"

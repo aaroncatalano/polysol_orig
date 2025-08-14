@@ -155,6 +155,10 @@ function App() {
                 element={<MLBWorldSeriesPage />} 
               />
               <Route 
+                path="/sports/chiefs-vs-chargers" 
+                element={<ChiefsChargersPage />} 
+              />
+              <Route 
                 path="/politics/2028-presidential-election" 
                 element={<LazyPage importFunc={importPresidential2028Page} />} 
               />
