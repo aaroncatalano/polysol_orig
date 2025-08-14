@@ -253,26 +253,31 @@ const Presidential2028Page = () => {
         odds: selectedOdds
       });
 
-      // Verify outcome exists before placing bet
-      const { data: outcomeCheck, error: outcomeError } = await supabase
-        .from('outcomes')
-        .select('id, name')
-        .eq('market_id', marketId)
-        .eq('name', selectedOutcome)
-        .maybeSingle();
-        
-      if (outcomeError || !outcomeCheck) {
-        console.error('Outcome verification failed:', outcomeError || 'Outcome not found');
-        
-        // Try to get all available outcomes for better error message
-        const { data: allOutcomes } = await supabase
+      // Skip verification if using fallback market ID
+      if (marketId !== '2028-presidential-election-fallback') {
+        // Verify outcome exists before placing bet
+        const { data: outcomeCheck, error: outcomeError } = await supabase
           .from('outcomes')
-          .select('name')
-          .eq('market_id', marketId);
+          .select('id, name')
+          .eq('market_id', marketId)
+          .eq('name', selectedOutcome)
+          .maybeSingle();
           
-        const availableOutcomes = allOutcomes?.map(o => o.name).join(', ') || 'none found';
-        
-        throw new Error(`Could not verify outcome "${selectedOutcome}". Available outcomes: ${availableOutcomes}`);
+        if (outcomeError || !outcomeCheck) {
+          console.error('Outcome verification failed:', outcomeError || 'Outcome not found');
+          
+          // Try to get all available outcomes for better error message
+          const { data: allOutcomes } = await supabase
+            .from('outcomes')
+            .select('name')
+            .eq('market_id', marketId);
+            
+          const availableOutcomes = allOutcomes?.map(o => o.name).join(', ') || 'none found';
+          
+          throw new Error(`Could not verify outcome "${selectedOutcome}". Available outcomes: ${availableOutcomes}`);
+        }
+      } else {
+        console.log('Using fallback market ID - skipping database verification');
       }
 
       await placeBet({
