@@ -12,6 +12,7 @@ const FALLBACK_VOLUMES = {
   'Russia and Ukraine agree to ceasefire by June 29 2025': 2500000,
   'Romania Presidential Election Winner': 4000000,
   'Next Prime Minister of Canada': 8000000,
+  '2028 Presidential Election Winner': 12500000,
   'Bitcoin Up or Down on May 24?': 1750000,
   'Bitcoin Up or Down on May 25?': 2000000,
   'Bitcoin Up or Down on May 28, 2025?': 2250000,
@@ -66,6 +67,7 @@ const HomePage = () => {
             'Russia and Ukraine agree to ceasefire by June 29 2025',
             'Next president of South Korea',
             'Next Prime Minister of Canada',
+            '2028 Presidential Election Winner',
             'What price will Bitcoin hit in 2025?',
             'Bitcoin Price Direction on May 12',
             'Bitcoin Up or Down on May 24?',
@@ -454,6 +456,19 @@ const HomePage = () => {
                 </span>
               </div>
               <div className="text-sm text-gray-400">Călin Georgescu leads at 54%</div>
+            </Link>
+
+            <Link 
+              to="/politics/2028-presidential-election"
+              className="block bg-[#1A1B1E] p-3 rounded-lg hover:bg-[#2C2D31] transition-colors"
+            >
+              <div className="flex justify-between items-center mb-1">
+                <span className="font-medium">2028 Presidential Election</span>
+                <span className="text-blue-500 text-sm">
+                  {formatVolume(marketVolumes['2028 Presidential Election Winner'] || 12500000)}
+                </span>
+              </div>
+              <div className="text-sm text-gray-400">J.D. Vance leads at 28%</div>
             </Link>
           </div>
         </div>

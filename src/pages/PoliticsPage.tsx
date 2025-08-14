@@ -112,6 +112,26 @@ const FALLBACK_MARKETS = [
       { id: 'nyc-5', name: 'Mark Levine', odds: 0.04, status: 'active' },
       { id: 'nyc-6', name: 'Other', odds: 0.03, status: 'active' }
     ]
+  },
+  {
+    id: 'politics-8',
+    title: '2028 Presidential Election Winner',
+    description: 'Who will win the 2028 United States Presidential Election? Market resolves based on the official election results as certified by the Electoral College.',
+    category: 'politics',
+    status: 'active',
+    volume: 12500000,
+    outcomes: [
+      { id: '2028-1', name: 'J.D. Vance', odds: 0.28, status: 'active' },
+      { id: '2028-2', name: 'Gavin Newsom', odds: 0.15, status: 'active' },
+      { id: '2028-3', name: 'Josh Shapiro', odds: 0.12, status: 'active' },
+      { id: '2028-4', name: 'Gretchen Whitmer', odds: 0.10, status: 'active' },
+      { id: '2028-5', name: 'Ron DeSantis', odds: 0.08, status: 'active' },
+      { id: '2028-6', name: 'Vivek Ramaswamy', odds: 0.07, status: 'active' },
+      { id: '2028-7', name: 'Alexandria Ocasio-Cortez', odds: 0.06, status: 'active' },
+      { id: '2028-8', name: 'Tim Scott', odds: 0.05, status: 'active' },
+      { id: '2028-9', name: 'Nikki Haley', odds: 0.04, status: 'active' },
+      { id: '2028-10', name: 'Other', odds: 0.05, status: 'active' }
+    ]
   }
 ];
 
