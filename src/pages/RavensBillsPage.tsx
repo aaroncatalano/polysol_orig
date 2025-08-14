@@ -57,10 +57,10 @@ const RavensBillsPage = () => {
             .from('markets')
             .insert({
               title: 'Baltimore Ravens at Buffalo Bills',
-              description: 'NFL game between Baltimore Ravens and Buffalo Bills on September 7, 2024',
+              description: 'NFL game between Baltimore Ravens and Buffalo Bills on September 7, 2025',
               category: 'sports',
-              start_time: '2024-09-07T13:00:00-04:00',
-              end_time: '2024-09-07T16:30:00-04:00',
+              start_time: '2025-09-07T13:00:00-04:00',
+              end_time: '2025-09-07T16:30:00-04:00',
               status: 'active',
               volume: 1500000
             })
