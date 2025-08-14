@@ -80,6 +80,7 @@ const importChiefsChargersPage = () => import('./pages/ChiefsChargersPage').catc
 
 // Import the page directly instead of lazy loading for critical pages
 import MLBWorldSeriesPage from './pages/MLBWorldSeriesPage';
+import AdminPage from './pages/AdminPage';
 
 function App() {
   return (
@@ -162,6 +163,10 @@ function App() {
               <Route 
                 path="/politics/2028-presidential-election" 
                 element={<LazyPage importFunc={importPresidential2028Page} />} 
+              />
+              <Route 
+                path="/admin" 
+                element={<AdminPage />} 
               />
               <Route 
                 path="/game/:id" 

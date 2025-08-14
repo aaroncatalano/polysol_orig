@@ -4,6 +4,7 @@ import './polyfills';
 import App from './App.tsx';
 import './index.css';
 import { supabase, initializeDatabase } from './utils/database.ts';
+import { startAutomationScheduler } from './utils/scheduler.ts';
 
 // Initialize application
 async function initApp() {
@@ -37,6 +38,14 @@ async function initApp() {
   
   window.addEventListener('online', handleOnline);
   window.addEventListener('offline', handleOffline);
+
+  // Start automation scheduler
+  try {
+    startAutomationScheduler();
+    console.log('[Main] Automation scheduler started');
+  } catch (err) {
+    console.error('[Main] Failed to start automation scheduler:', err);
+  }
 
   // Render app regardless of database status
   createRoot(document.getElementById('root')!).render(

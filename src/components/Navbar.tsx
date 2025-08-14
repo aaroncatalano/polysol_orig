@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Menu, Bell, Wallet2, Trophy, BookOpen, Bitcoin, LogOut as LogOutIcon, X } from 'lucide-react';
+import { Menu, Bell, Wallet2, Trophy, BookOpen, Bitcoin, LogOut as LogOutIcon, X, Settings } from 'lucide-react';
 import { connectPhantomWallet, isPhantomInstalled, getConnectedWallet, disconnectWallet } from '../utils/wallet';
 import SearchBar from './SearchBar';
 
@@ -156,6 +156,21 @@ const Navbar = () => {
               >
                 <BookOpen className="h-4 w-4" />
                 <span>Learn</span>
+              </Link>
+              <Link 
+                to="/admin" 
+                className="flex items-center space-x-2 px-3 py-2 rounded-lg text-white bg-gray-600/20 hover:bg-gray-600/30 transition-colors"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                <Settings className="h-4 w-4" />
+                <span>Admin</span>
+              </Link>
+              <Link 
+                to="/admin" 
+                className="flex items-center space-x-2 px-3 py-1.5 rounded-lg text-white bg-gray-600/20 hover:bg-gray-600/30 transition-colors"
+              >
+                <Settings className="h-4 w-4" />
+                <span>Admin</span>
               </Link>
             </div>
           </div>
