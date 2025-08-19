@@ -13,6 +13,9 @@ const FALLBACK_VOLUMES = {
   'Romania Presidential Election Winner': 4000000,
   'Next Prime Minister of Canada': 8000000,
   '2028 Presidential Election Winner': 12500000,
+  'Bitcoin up on January 16, 2025?': 2750000,
+  'Bitcoin up on January 17, 2025?': 2750000,
+  'Bitcoin up on January 18, 2025?': 2750000,
   'Bitcoin Up or Down on May 24?': 1750000,
   'Bitcoin Up or Down on May 25?': 2000000,
   'Bitcoin Up or Down on May 28, 2025?': 2250000,
@@ -66,6 +69,9 @@ const HomePage = () => {
             'Next president of South Korea',
             'Next Prime Minister of Canada',
             '2028 Presidential Election Winner',
+            'Bitcoin up on January 16, 2025?',
+            'Bitcoin up on January 17, 2025?',
+            'Bitcoin up on January 18, 2025?',
             'What price will Bitcoin hit in 2025?',
             'Bitcoin Price Direction on May 12',
             'Bitcoin Up or Down on May 24?',
@@ -400,6 +406,28 @@ const HomePage = () => {
               </Link>
             )}
 
+            {/* Daily Bitcoin Events */}
+            {Object.keys(marketVolumes).filter(title => 
+              title.includes('Bitcoin up on') && 
+              title.includes('2025') &&
+              isMarketActive(title)
+            ).slice(0, 3).map(title => (
+              <Link 
+                key={title}
+                to="/crypto/bitcoin-up-down"
+                className="block bg-[#1A1B1E] p-3 rounded-lg hover:bg-[#2C2D31] transition-colors"
+              >
+                <div className="flex justify-between items-center mb-1">
+                  <span className="font-medium">
+                    {title.replace('Bitcoin up on ', 'BTC Up ').replace(' 2025?', '')}
+                  </span>
+                  <span className="text-blue-500 text-sm">
+                    {formatVolume(marketVolumes[title] || 2750000)}
+                  </span>
+                </div>
+                <div className="text-sm text-gray-400">Up 40% / Down 60%</div>
+              </Link>
+            ))}
           </div>
         </div>
       </div>

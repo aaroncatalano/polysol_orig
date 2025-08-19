@@ -490,20 +490,31 @@ export const runDailyAutomation = async (): Promise<void> => {
     logAutomationEvent('Starting daily automation process');
 
     const now = new Date();
-    const today = now.toISOString().split('T')[0];
-    const yesterday = new Date(now.getTime() - 86400000).toISOString().split('T')[0];
     const tomorrow = new Date(now.getTime() + 86400000).toISOString().split('T')[0];
+    const yesterday = new Date(now.getTime() - 86400000).toISOString().split('T')[0];
 
     // Check if it's time to create tomorrow's event (12:02 AM EST)
-    const estHour = now.getUTCHours() - 5; // Convert UTC to EST (simplified)
+    const estHour = (now.getUTCHours() - 5 + 24) % 24; // Convert UTC to EST
     const estMinute = now.getUTCMinutes();
 
+    logAutomationEvent('Checking automation schedule', {
+      utcTime: now.toISOString(),
+      estHour,
+      estMinute,
+      shouldCreateEvent: estHour === 0 && estMinute >= 2 && estMinute <= 5,
+      shouldResolveEvent: estHour === 0 && estMinute >= 5 && estMinute <= 8
+    });
+
+    // For testing purposes, also allow manual creation
+    const isManualRun = process.env.MANUAL_AUTOMATION === 'true';
+    
     if (estHour === 0 && estMinute >= 2 && estMinute <= 5) {
       logAutomationEvent('Creating tomorrow\'s Bitcoin event', { date: tomorrow });
       
       try {
-        await createDailyBitcoinEvent(tomorrow, 0.40, 0.60);
+        const result = await createDailyBitcoinEvent(tomorrow, 0.40, 0.60);
         logAutomationEvent('Successfully created tomorrow\'s event');
+        return; // Exit after successful creation
       } catch (createError) {
         logAutomationEvent('Error creating tomorrow\'s event', createError);
       }
@@ -518,6 +529,27 @@ export const runDailyAutomation = async (): Promise<void> => {
         logAutomationEvent('Successfully resolved yesterday\'s event', resolution);
       } catch (resolveError) {
         logAutomationEvent('Error resolving yesterday\'s event', resolveError);
+      }
+    }
+    
+    // Manual run for testing
+    if (isManualRun) {
+      logAutomationEvent('Manual automation run triggered');
+      
+      try {
+        // Create tomorrow's event
+        const createResult = await createDailyBitcoinEvent(tomorrow, 0.40, 0.60);
+        logAutomationEvent('Manual creation successful', createResult);
+        
+        // Also try to resolve yesterday if it exists
+        try {
+          const resolveResult = await resolveDailyBitcoinEvent(yesterday);
+          logAutomationEvent('Manual resolution successful', resolveResult);
+        } catch (resolveError) {
+          logAutomationEvent('Manual resolution failed (this is normal if no event exists)', resolveError);
+        }
+      } catch (createError) {
+        logAutomationEvent('Manual creation failed', createError);
       }
     }
 

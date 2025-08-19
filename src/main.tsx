@@ -5,6 +5,7 @@ import App from './App.tsx';
 import './index.css';
 import { supabase, initializeDatabase } from './utils/database.ts';
 import { startAutomationScheduler } from './utils/scheduler.ts';
+import { runDailyAutomation } from './utils/automation.ts';
 
 // Initialize application
 async function initApp() {
@@ -43,6 +44,17 @@ async function initApp() {
   try {
     startAutomationScheduler();
     console.log('[Main] Automation scheduler started');
+    
+    // Run initial automation check
+    setTimeout(async () => {
+      try {
+        console.log('[Main] Running initial automation check...');
+        await runDailyAutomation();
+        console.log('[Main] Initial automation check completed');
+      } catch (err) {
+        console.error('[Main] Initial automation check failed:', err);
+      }
+    }, 5000); // Wait 5 seconds after app start
   } catch (err) {
     console.error('[Main] Failed to start automation scheduler:', err);
   }
