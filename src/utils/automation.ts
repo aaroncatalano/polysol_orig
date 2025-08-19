@@ -505,8 +505,37 @@ export const runDailyAutomation = async (): Promise<void> => {
       shouldResolveEvent: estHour === 0 && estMinute >= 5 && estMinute <= 8
     });
 
-    // For testing purposes, also allow manual creation
-    const isManualRun = process.env.MANUAL_AUTOMATION === 'true';
+    // Always try to create tomorrow's event if it doesn't exist
+    const tomorrowDate = new Date(tomorrow);
+    const tomorrowTitle = `Bitcoin up on ${tomorrowDate.toLocaleDateString('en-US', { 
+      month: 'long', 
+      day: 'numeric',
+      year: 'numeric'
+    })}?`;
+
+    // Check if tomorrow's event exists
+    const { data: tomorrowMarket } = await supabase
+      .from('markets')
+      .select('id')
+      .eq('title', tomorrowTitle)
+      .maybeSingle();
+
+    if (!tomorrowMarket) {
+      logAutomationEvent('Tomorrow\'s event missing, creating now', { date: tomorrow });
+      try {
+        const result = await createDailyBitcoinEvent(tomorrow, 0.40, 0.60);
+        logAutomationEvent('Successfully created tomorrow\'s event', result);
+        
+        // Trigger home page refresh
+        if (typeof window !== 'undefined') {
+          window.dispatchEvent(new CustomEvent('market-created', { 
+            detail: { marketId: result.marketId, title: result.title } 
+          }));
+        }
+      } catch (createError) {
+        logAutomationEvent('Error creating tomorrow\'s event', createError);
+      }
+    }
     
     if (estHour === 0 && estMinute >= 2 && estMinute <= 5) {
       logAutomationEvent('Creating tomorrow\'s Bitcoin event', { date: tomorrow });
@@ -529,27 +558,6 @@ export const runDailyAutomation = async (): Promise<void> => {
         logAutomationEvent('Successfully resolved yesterday\'s event', resolution);
       } catch (resolveError) {
         logAutomationEvent('Error resolving yesterday\'s event', resolveError);
-      }
-    }
-    
-    // Manual run for testing
-    if (isManualRun) {
-      logAutomationEvent('Manual automation run triggered');
-      
-      try {
-        // Create tomorrow's event
-        const createResult = await createDailyBitcoinEvent(tomorrow, 0.40, 0.60);
-        logAutomationEvent('Manual creation successful', createResult);
-        
-        // Also try to resolve yesterday if it exists
-        try {
-          const resolveResult = await resolveDailyBitcoinEvent(yesterday);
-          logAutomationEvent('Manual resolution successful', resolveResult);
-        } catch (resolveError) {
-          logAutomationEvent('Manual resolution failed (this is normal if no event exists)', resolveError);
-        }
-      } catch (createError) {
-        logAutomationEvent('Manual creation failed', createError);
       }
     }
 

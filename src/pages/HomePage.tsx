@@ -45,6 +45,7 @@ const HomePage = () => {
   const [marketVolumes, setMarketVolumes] = useState<Record<string, number>>(FALLBACK_VOLUMES);
   const [marketStatuses, setMarketStatuses] = useState<Record<string, string>>({});
   const [isLoading, setIsLoading] = useState(true);
+  const [dailyBitcoinEvents, setDailyBitcoinEvents] = useState<any[]>([]);
 
   useEffect(() => {
     const fetchMarketVolumes = async () => {
@@ -64,43 +65,29 @@ const HomePage = () => {
               odds
             )
           `)
-          .in('title', [
-            'Russia and Ukraine agree to ceasefire by June 29 2025',
-            'Next president of South Korea',
-            'Next Prime Minister of Canada',
-            '2028 Presidential Election Winner',
-            'Bitcoin up on January 16, 2025?',
-            'Bitcoin up on January 17, 2025?',
-            'Bitcoin up on January 18, 2025?',
-            'What price will Bitcoin hit in 2025?',
-            'Bitcoin Price Direction on May 12',
-            'Bitcoin Up or Down on May 24?',
-            'Bitcoin Up or Down on May 25?',
-            'Bitcoin Up or Down on May 28, 2025?',
-            'Bitcoin Up on May 29?',
-            'Will Bitcoin go over 122K in June?',
-            'Super Bowl LX Winner',
-            'Philadelphia Eagles vs Dallas Cowboys',
-            'Baltimore Ravens at Buffalo Bills',
-            'Minnesota Vikings at Chicago Bears',
-            'Bitcoin up on June 22 2025?',
-            'Bitcoin up on June 23 2025?',
-            'Kansas City Chiefs vs Los Angeles Chargers',
-          ]);
+          .eq('status', 'active')
+          .order('created_at', { ascending: false });
 
         if (error) throw error;
 
         if (markets && markets.length > 0) {
           const volumes: Record<string, number> = { ...FALLBACK_VOLUMES };
           const statuses: Record<string, string> = {};
+          const bitcoinEvents: any[] = [];
           
           markets?.forEach(market => {
             volumes[market.title] = market.volume;
             statuses[market.title] = market.status;
+            
+            // Collect daily Bitcoin events
+            if (market.title.includes('Bitcoin up on') && market.title.includes('2025')) {
+              bitcoinEvents.push(market);
+            }
           });
 
           setMarketVolumes(volumes);
           setMarketStatuses(statuses);
+          setDailyBitcoinEvents(bitcoinEvents);
         }
       } catch (err) {
         console.error('Error fetching market volumes:', err);
@@ -111,6 +98,18 @@ const HomePage = () => {
     };
 
     fetchMarketVolumes();
+    
+    // Listen for new market creation events
+    const handleMarketCreated = (event: any) => {
+      console.log('New market created:', event.detail);
+      fetchMarketVolumes(); // Refresh data when new market is created
+    };
+    
+    window.addEventListener('market-created', handleMarketCreated);
+    
+    return () => {
+      window.removeEventListener('market-created', handleMarketCreated);
+    };
   }, []);
 
   // Helper function to check if a market is active
@@ -406,8 +405,34 @@ const HomePage = () => {
               </Link>
             )}
 
-            {/* Daily Bitcoin Events */}
-            {Object.keys(marketVolumes).filter(title => 
+            {/* Daily Bitcoin Events - Show latest created events */}
+            {dailyBitcoinEvents.slice(0, 3).map(event => {
+              const upOdds = event.outcomes?.find((o: any) => o.name === 'Yes')?.odds || 0.40;
+              const downOdds = event.outcomes?.find((o: any) => o.name === 'No')?.odds || 0.60;
+              
+              return (
+                <Link 
+                  key={event.id}
+                  to={`/game/${event.id}`}
+                  className="block bg-[#1A1B1E] p-3 rounded-lg hover:bg-[#2C2D31] transition-colors"
+                >
+                  <div className="flex justify-between items-center mb-1">
+                    <span className="font-medium">
+                      {event.title.replace('Bitcoin up on ', 'BTC Up ').replace(' 2025?', '')}
+                    </span>
+                    <span className="text-blue-500 text-sm">
+                      {formatVolume(event.volume || 2750000)}
+                    </span>
+                  </div>
+                  <div className="text-sm text-gray-400">
+                    Up {(upOdds * 100).toFixed(0)}% / Down {(downOdds * 100).toFixed(0)}%
+                  </div>
+                </Link>
+              );
+            })}
+            
+            {/* Fallback daily events if no automated ones exist */}
+            {dailyBitcoinEvents.length === 0 && Object.keys(marketVolumes).filter(title => 
               title.includes('Bitcoin up on') && 
               title.includes('2025') &&
               isMarketActive(title)
