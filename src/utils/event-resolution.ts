@@ -32,10 +32,6 @@ export const resolveMarket = async (
       resolutionSource
     });
 
-    // Begin transaction
-    const { error: beginError } = await supabase.rpc('begin_transaction');
-    if (beginError) throw beginError;
-
     try {
       // Update market status
       const { error: marketError } = await supabase
@@ -140,17 +136,9 @@ export const resolveMarket = async (
         });
       }
 
-      // Commit transaction
-      const { error: commitError } = await supabase.rpc('commit_transaction');
-      if (commitError) throw commitError;
-
       logResolutionEvent('Market resolved successfully');
     } catch (txError) {
-      // Rollback on error
-      const { error: rollbackError } = await supabase.rpc('rollback_transaction');
-      if (rollbackError) {
-        logResolutionEvent('Error rolling back transaction', rollbackError);
-      }
+      logResolutionEvent('Error in market resolution', txError);
       throw txError;
     }
   } catch (error) {
