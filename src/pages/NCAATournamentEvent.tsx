@@ -50,35 +50,10 @@ const NCAATournamentEvent = () => {
 
         if (marketError) {
           if (marketError.code === 'PGRST116') {
-            const { data: newMarket, error: createError } = await supabase
-              .from('markets')
-              .insert({
-                title: '2025 NCAA Tournament Winner',
-                description: 'Which team will win the 2025 NCAA Men\'s Basketball Tournament?',
-                category: 'sports',
-                start_time: new Date().toISOString(),
-                end_time: '2025-04-08T23:59:59Z',
-                status: 'active'
-              })
-              .select()
-              .single();
-
-            if (createError) throw createError;
-            setMarketId(newMarket.id);
+            // Market doesn't exist, use fallback data
+            console.log('Market not found, using fallback data');
+            setError('Market data not available. Using demo data.');
             setVolume('$0');
-
-            const outcomesData = OUTCOMES.map(outcome => ({
-              market_id: newMarket.id,
-              name: outcome.name,
-              odds: outcome.odds,
-              status: 'active'
-            }));
-
-            const { error: outcomesError } = await supabase
-              .from('outcomes')
-              .insert(outcomesData);
-
-            if (outcomesError) throw outcomesError;
           } else {
             throw marketError;
           }

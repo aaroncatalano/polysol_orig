@@ -37,128 +37,36 @@ const RavensBillsPage = () => {
         setIsLoading(true);
         console.log('Fetching market data for Ravens vs Bills...');
 
-        // Create market if it doesn't exist
-        const { data: existingMarket, error: checkError } = await supabase
+        // Fetch existing market
+        const { data: market, error: marketError } = await supabase
           .from('markets')
-          .select('id')
+          .select(`
+            id,
+            title,
+            volume,
+            outcomes (
+              id,
+              name,
+              odds,
+              status
+            )
+          `)
           .eq('title', 'Baltimore Ravens at Buffalo Bills')
           .maybeSingle();
 
-        if (checkError) {
-          console.error('Error checking for existing market:', checkError);
-        }
-
-        let market;
-        if (!existingMarket) {
-          console.log('Market not found, creating new market...');
-          
-          // Create market
-          const { data: newMarket, error: createError } = await supabase
-            .from('markets')
-            .insert({
-              title: 'Baltimore Ravens at Buffalo Bills',
-              description: 'NFL game between Baltimore Ravens and Buffalo Bills on September 7, 2025',
-              category: 'sports',
-              start_time: '2025-09-07T13:00:00-04:00',
-              end_time: '2025-09-07T16:30:00-04:00',
-              status: 'active',
-              volume: 1500000
-            })
-            .select()
-            .single();
-          
-          if (createError) {
-            console.error('Error creating market:', createError);
-            throw createError;
-          }
-          
-          market = newMarket;
-          console.log('Created new market:', market);
-          
-          // Create outcomes
-          const { data: newOutcomes, error: outcomesError } = await supabase
-            .from('outcomes')
-            .insert([
-              { market_id: market.id, name: 'Baltimore Ravens', odds: 0.55, status: 'active' },
-              { market_id: market.id, name: 'Buffalo Bills', odds: 0.45, status: 'active' }
-            ])
-            .select();
-          
-          if (outcomesError) {
-            console.error('Error creating outcomes:', outcomesError);
-            throw outcomesError;
-          }
-          
-          // Initialize market volumes
-          const ravensOutcome = newOutcomes.find(o => o.name === 'Baltimore Ravens');
-          const billsOutcome = newOutcomes.find(o => o.name === 'Buffalo Bills');
-          
-          if (ravensOutcome && billsOutcome) {
-            const { error: betsError } = await supabase
-              .from('bets')
-              .insert([
-                {
-                  market_id: market.id,
-                  outcome_id: ravensOutcome.id,
-                  amount: 825000,
-                  shares: 825000,
-                  entry_price: 1.0,
-                  status: 'active',
-                  transaction_hash: `initial_volume_ravens_bills_ravens_${Date.now()}`
-                },
-                {
-                  market_id: market.id,
-                  outcome_id: billsOutcome.id,
-                  amount: 675000,
-                  shares: 675000,
-                  entry_price: 1.0,
-                  status: 'active',
-                  transaction_hash: `initial_volume_ravens_bills_bills_${Date.now()}`
-                }
-              ]);
-            
-            if (betsError) {
-              console.error('Error creating initial bets:', betsError);
-            }
-          }
-          
-          // Fetch the outcomes to display
-          const { data: outcomes } = await supabase
-            .from('outcomes')
-            .select('id, name, odds, status')
-            .eq('market_id', market.id)
-            .eq('status', 'active');
-          
-          if (outcomes && outcomes.length > 0) {
-            setOutcomes(outcomes);
-            setSelectedOutcome(outcomes[0].name);
-          }
-        } else {
-          console.log('Market found, fetching details...');
-          
-          // Fetch existing market details
-          const { data: existingMarketDetails, error: detailsError } = await supabase
-            .from('markets')
-            .select(`
-              id,
-              title,
-              volume,
-              outcomes (
-                id,
-                name,
-                odds,
-                status
-              )
-            `)
-            .eq('id', existingMarket.id)
-            .single();
-          
-          if (detailsError) {
-            console.error('Error fetching market details:', detailsError);
-            throw detailsError;
-          }
-          
-          market = existingMarketDetails;
+        if (marketError) {
+          console.error('Error fetching market:', marketError);
+          // Use fallback data if market not found
+          console.log('Market not found, using fallback data');
+          setError('Market data not available. Using demo data.');
+          setDebugInfo({
+            error: 'Market not found in database',
+            fallbackData: 'Using hardcoded outcomes'
+          });
+        } else if (market) {
+          console.log('Market found:', market);
+          setMarketId(market.id);
+          setVolume(formatVolume(market.volume));
           
           if (market.outcomes && market.outcomes.length > 0) {
             const activeOutcomes = market.outcomes.filter(o => o.status === 'active');
@@ -167,21 +75,23 @@ const RavensBillsPage = () => {
               setSelectedOutcome(activeOutcomes[0].name);
             }
           }
+          
+          setDebugInfo({
+            marketId: market.id,
+            title: market.title,
+            outcomes: market.outcomes,
+            searchMethod: 'Database query'
+          });
+        } else {
+          console.log('No market found, using fallback data');
+          setError('Market data not available. Using demo data.');
+          setDebugInfo({
+            error: 'No market found in database',
+            fallbackData: 'Using hardcoded outcomes'
+          });
         }
-        
-        // Set market data
-        setMarketId(market.id);
-        setVolume(formatVolume(market.volume));
-        
-        // Set debug info
-        setDebugInfo({
-          marketId: market.id,
-          title: market.title,
-          outcomes: market.outcomes,
-          searchMethod: 'Direct creation/query'
-        });
       } catch (err: any) {
-        console.error('Error fetching/creating market:', err);
+        console.error('Error fetching market:', err);
         setError(`Failed to load market data: ${err.message}`);
         setDebugInfo({
           error: err.message,
@@ -504,7 +414,7 @@ const RavensBillsPage = () => {
                 onClick={handleBetSubmit}
                 disabled={isProcessing || !selectedOutcome || !marketId}
               >
-                {isProcessing ? 'Processing...' : !marketId ? 'Market Not Available' : 'Place Bet'}
+                {isProcessing ? 'Processing...' : !marketId ? 'Demo Mode - Market Not Available' : 'Place Bet'}
               </button>
 
               <div className="text-sm text-gray-400">

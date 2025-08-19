@@ -56,7 +56,13 @@ const LiverpoolBournemouthPage = () => {
 
         if (marketError) {
           console.error('Error fetching market with exact title:', marketError);
-          throw marketError;
+          // Use fallback data if market not found
+          console.log('Market not found, using fallback data');
+          setError('Market data not available. Using demo data.');
+          setDebugInfo({
+            error: 'Market not found in database',
+            fallbackData: 'Using hardcoded outcomes'
+          });
         }
         
         if (market) {
@@ -98,6 +104,7 @@ const LiverpoolBournemouthPage = () => {
           }
         } else {
           console.log('No market found, using fallback data');
+          setError('Market data not available. Using demo data.');
           
           // Debug info
           setDebugInfo({

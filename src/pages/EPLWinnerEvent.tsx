@@ -39,37 +39,10 @@ const EPLWinnerEvent = () => {
 
         if (marketError) {
           if (marketError.code === 'PGRST116') {
-            // Market doesn't exist, create it
-            const { data: newMarket, error: createError } = await supabase
-              .from('markets')
-              .insert({
-                title: EPL_WINNER_MARKET.title,
-                description: EPL_WINNER_MARKET.description,
-                category: 'sports',
-                start_time: new Date().toISOString(),
-                end_time: EPL_WINNER_MARKET.endDate,
-                status: 'active'
-              })
-              .select()
-              .single();
-
-            if (createError) throw createError;
-            setMarketId(newMarket.id);
+            // Market doesn't exist, use fallback data
+            console.log('Market not found, using fallback data');
+            setError('Market data not available. Using demo data.');
             setVolume('$0');
-
-            // Create outcomes
-            const outcomesData = EPL_WINNER_MARKET.outcomes.map(outcome => ({
-              market_id: newMarket.id,
-              name: outcome.name,
-              odds: outcome.odds,
-              status: 'active'
-            }));
-
-            const { error: outcomesError } = await supabase
-              .from('outcomes')
-              .insert(outcomesData);
-
-            if (outcomesError) throw outcomesError;
           } else {
             throw marketError;
           }
