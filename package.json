@@ -28,7 +28,8 @@
     "create-daily-bitcoin": "node --loader ts-node/esm scripts/automation-manager.ts --action create",
     "resolve-daily-bitcoin": "node --loader ts-node/esm scripts/automation-manager.ts --action resolve",
     "automation-status": "node --loader ts-node/esm scripts/automation-manager.ts --action status",
-    "create-bitcoin-simple": "node scripts/create-simple-bitcoin-event.js"
+    "create-bitcoin-simple": "node scripts/create-bitcoin-daily.js",
+    "automation-status-simple": "node scripts/automation-status.js"
   },
   "dependencies": {
     "@solana/spl-token": "^0.3.9",
