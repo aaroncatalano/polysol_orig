@@ -25,9 +25,9 @@
     "create-bitcoin-updown-june4": "node --loader ts-node/esm scripts/create-bitcoin-updown-june4.ts",
     "resolve-expired-markets": "node --loader ts-node/esm scripts/resolve-expired-markets.ts",
     "automation-manager": "node --loader ts-node/esm scripts/automation-manager.ts",
-    "create-daily-bitcoin": "node scripts/automation-manager.ts --action create",
-    "resolve-daily-bitcoin": "node scripts/automation-manager.ts --action resolve",
-    "automation-status": "node scripts/automation-manager.ts --action status",
+    "create-daily-bitcoin": "node --loader ts-node/esm scripts/automation-manager.ts --action create",
+    "resolve-daily-bitcoin": "node --loader ts-node/esm scripts/automation-manager.ts --action resolve",
+    "automation-status": "node --loader ts-node/esm scripts/automation-manager.ts --action status",
     "create-bitcoin-simple": "node scripts/create-simple-bitcoin-event.js"
   },
   "dependencies": {
