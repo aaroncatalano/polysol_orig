@@ -1,14 +1,37 @@
 #!/usr/bin/env node
 
+// Load environment variables from .env file
+import { readFileSync } from 'fs';
+import { fileURLToPath } from 'url';
+import { dirname, join } from 'path';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
+
+// Read .env file and set environment variables
+try {
+  const envFile = readFileSync(join(__dirname, '..', '.env'), 'utf8');
+  const envLines = envFile.split('\n');
+  
+  envLines.forEach(line => {
+    const [key, value] = line.split('=');
+    if (key && value) {
+      process.env[key.trim()] = value.trim();
+    }
+  });
+} catch (error) {
+  console.error('Error loading .env file:', error.message);
+}
+
 // Simple Bitcoin event creator without TypeScript complications
 import { createClient } from '@supabase/supabase-js';
 
 // Get environment variables
-const supabaseUrl = process.env.VITE_SUPABASE_URL;
-const supabaseKey = process.env.VITE_SUPABASE_ANON_KEY;
+const supabaseUrl = process.env.VITE_SUPABASE_URL || process.env.SUPABASE_URL;
+const supabaseKey = process.env.VITE_SUPABASE_ANON_KEY || process.env.SUPABASE_ANON_KEY;
 
 if (!supabaseUrl || !supabaseKey) {
-  console.error('Missing Supabase configuration');
+  console.error('Available env vars:', Object.keys(process.env).filter(key => key.includes('SUPABASE')));
   process.exit(1);
 }
 
